@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connecting… · MythicRun Studio</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:560px;margin:80px auto;padding:0 20px;color:#1d1d1f}@media (prefers-color-scheme:dark){body{background:#111;color:#eee}}</style>
+</head>
+<body>
+<h1>Connecting to MythicRun Studio…</h1>
+<p id="msg">Passing the TikTok sign-in to the app on this computer.</p>
+<script>
+// TikTok's sign-in redirect lands here (a fixed HTTPS address). The app itself runs only on the owner's computer, so
+// this page hands the sign-in code straight to it on localhost. Nothing is stored or sent anywhere else; the app
+// checks its one-time "state" value before using the code.
+(function () {
+  var q = window.location.search || '';
+  if (!/[?&](code|error)=/.test(q)) {
+    document.getElementById('msg').textContent = 'Nothing to pass on. Start the connection from the app.';
+    return;
+  }
+  window.location.replace('http://localhost:4000/api/auth/tiktok/callback' + q);
+})();
+</script>
+</body>
+</html>
